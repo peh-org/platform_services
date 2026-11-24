@@ -29,7 +29,9 @@ spec:
       - "start"
       - "--http-enabled=true"
       - "--http-port=8080"
-      - "--hostname-strict=false"
+      - "--hostname=https://keycloak.localtest.me:30443/auth"
+      - "--proxy-headers=xforwarded"
+      - "--http-enabled=true"
       - "--health-enabled=true"
 
     database:

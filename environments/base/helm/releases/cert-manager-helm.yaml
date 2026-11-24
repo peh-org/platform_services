@@ -1,0 +1,32 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: cert-manager
+  namespace: flux-system
+spec:
+  # dependsOn:
+  #   - name: openbao
+  #     namespace: flux-system
+  interval: 10m
+  targetNamespace: cert-manager
+  releaseName: cert-manager
+  install:
+    timeout: 10m0s
+    remediation:
+      retries: 3
+      remediateLastFailure: true
+  chartRef:
+    kind: OCIRepository
+    name: cert-manager
+    namespace: flux-system
+  values:
+    installCRDs: true
+  rollback:
+    disableWait: true
+    disableWaitForJobs: true
+    disableHooks: true
+    # recreate: true
+    force: true
+    cleanupOnFail: true
+  driftDetection: 
+    mode: enabled
