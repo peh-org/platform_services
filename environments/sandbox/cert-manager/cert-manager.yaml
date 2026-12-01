@@ -5,4 +5,4 @@ metadata:
   namespace: flux-system
 spec:
   ref:
-    semver: '~1.21.3'
+    tag: 'v1.21.3'
