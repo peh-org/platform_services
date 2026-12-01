@@ -1,0 +1,13 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - ../../base/k8s_resources/cluster-issuer.yaml
+  - ../../base/k8s_resources/certificate.yaml
+
+# Label all resources deployed into this environment
+labels:
+  - pairs:
+      env: sandbox
+    includeSelectors: false
+    includeTemplates: true
