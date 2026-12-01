@@ -6,3 +6,6 @@ metadata:
 spec:
   ref:
     tag: 'v1.21.3'
+  layerSelector:
+    mediaType: applicaiton/vnd.cncf.helm.chart.content.v1.tar+gzip
+    operation: copy
