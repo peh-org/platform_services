@@ -7,12 +7,12 @@ resources:
   - ../../base/helm/releases/keycloak-helm.yaml
   - ../../base/helm/repos/bitnami-postgres-repo.yaml
   - ../../base/helm/releases/postgres-helm.yaml
+  - gateway.yaml
 
 # Apply the per-environment version pins and overrides
 patches:
   - path: postgres.yaml
   - path: keycloak.yaml
-  - path: gateway.yaml
 
 # Label all resources deployed into this environment
 labels:
