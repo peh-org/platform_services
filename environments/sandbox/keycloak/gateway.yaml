@@ -1,0 +1,35 @@
+apiVersion: networking.istio.io/v1
+kind: Gateway
+metadata:
+  name: keycloak-gateway
+  namespace: istio-system
+spec:
+  selector:
+    istio: ingressgateway          # must match the label above
+  servers:
+    - port:
+        number: 443
+        name: https
+        protocol: HTTPS
+      tls:
+        mode: SIMPLE
+        credentialName: keycloak-tls
+      hosts:
+        - keycloak.localtest.me
+---
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: keycloak
+  namespace: keycloak
+spec:
+  hosts:
+    - keycloak.localtest.me
+  gateways:
+    - istio-system/keycloak-gateway
+  http:
+    - route:
+        - destination:
+            host: keycloak-keycloak-keycloakx-http.keycloak.svc.cluster.local
+            port:
+              number: 80
