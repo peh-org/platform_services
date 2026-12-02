@@ -12,6 +12,7 @@ resources:
 patches:
   - path: postgres.yaml
   - path: keycloak.yaml
+  - path: gateway.yaml
 
 # Label all resources deployed into this environment
 labels:
