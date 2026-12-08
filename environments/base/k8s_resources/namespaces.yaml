@@ -21,3 +21,11 @@ metadata:
   labels:
     istio-injection: disabled
 ---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: cnpg-system
+  # API server calls the operator's webhooks directly, so a sidecar there breaks them
+  labels:
+    istio-injection: disabled
+---

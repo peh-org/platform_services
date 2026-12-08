@@ -1,0 +1,22 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: keycloak-db
+  namespace: keycloak
+spec:
+  instances: 1
+  inheritedMetadata:
+    annotations:
+      sidecar.istio.io/inject: "false"
+  storage:
+    size: 8Gi
+    storageClass: thumbdrive-local
+  postgresql:
+    parameters:
+      max_connections: "200"
+  bootstrap:
+    initdb:
+      database: keycloakdb
+      owner: keycloakuser
+      secret:
+        name: keycloak-db-credentials
