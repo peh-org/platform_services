@@ -4,9 +4,6 @@ metadata:
   name: keycloak
   namespace: flux-system
 spec:
-  # dependsOn:
-  #   - name: postgres
-  #     namespace: flux-system
   interval: 5m
   chart:
     spec:

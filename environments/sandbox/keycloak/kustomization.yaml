@@ -5,8 +5,6 @@ kind: Kustomization
 resources:
   - ../../base/helm/repos/codecentric-keycloak-repo.yaml
   - ../../base/helm/releases/keycloak-helm.yaml
-  # - ../../base/helm/repos/bitnami-postgres-repo.yaml
-  # - ../../base/helm/releases/postgres-helm.yaml
   - gateway.yaml
 
 # Apply the per-environment version pins and overrides
