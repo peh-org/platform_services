@@ -4,7 +4,7 @@ kind: Kustomization
 resources:
   - ../../base/k8s_resources/namespaces.yaml
   - ../../base/k8s_resources/thumbdrive-storageclass.yaml
-  - ../../base/k8s_resources/clusterrolebinding.yaml
+  - ../../base/k8s_resources/clusterrolebindings.yaml
 
 # Label all resources deployed into this environment
 labels:
