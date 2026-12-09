@@ -1,0 +1,28 @@
+# constraint-namespace-labels.yaml
+apiVersion: templates.gatekeeper.sh/v1
+kind: K8sRequiredLabels
+metadata:
+  name: namespace-must-have-team
+spec:
+  match:
+    kinds:
+    - apiGroups: [""]
+      kinds: ["Namespace"]
+    excludedNamespaces:
+     - "kube-system"
+     - "kube-public"
+     - "kube-node-lease"
+     - "gatekeeper-system"
+     - "flux-system"
+     - "istio-system"
+     - "platform-services"
+     - "cert-manager"
+     - "monitoring"
+  parameters:
+    labels:
+    - key: "team"
+      allowedRegex: "^[a-z]{2,20}$"
+    - key: "environment"
+      allowedRegex: "^(dev|staging|prod)$"
+    - key: "cost-center"
+      allowedRegex: "^[0-9]{4,6}$"

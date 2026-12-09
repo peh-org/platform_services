@@ -1,0 +1,29 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: gatekeeper
+  namespace: flux-system
+spec:
+  interval: 10m
+  releaseName: gatekeeper
+  targetNamespace: gatekeeper-system
+  chart:
+    spec:
+      chart: gatekeeper
+      # version: "<pin a version>"
+      sourceRef:
+        kind: HelmRepository
+        name: gatekeeper
+        namespace: flux-system
+  values:
+    replicas: 1 # default is 3
+    controllerManager:
+      exemptNamespaces:
+        - kube-system
+        - flux-system
+        - istio-system
+        - cert-manager
+        - external-secrets
+        - openbao
+        - cnpg-system
+        - local-path-storage
