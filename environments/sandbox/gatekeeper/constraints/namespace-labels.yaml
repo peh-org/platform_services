@@ -1,5 +1,5 @@
 # constraint-namespace-labels.yaml
-apiVersion: templates.gatekeeper.sh/v1
+apiVersion: templates.gatekeeper.sh/v1beta1
 kind: K8sRequiredLabels
 metadata:
   name: namespace-must-have-team
