@@ -4,6 +4,9 @@ metadata:
   name: keycloak
   labels:
     istio-injection: enabled
+    environment: dev
+    cost-center: "3456"
+    team: platform
 ---
 apiVersion: v1
 kind: Namespace
@@ -12,6 +15,9 @@ metadata:
   # Istio Injection not necessary unless AuthorizationPolicy mTLS between ESO and in-mesh service
   labels:
     istio-injection: disabled
+    environment: dev
+    cost-center: "3456"
+    team: platform
 ---
 apiVersion: v1
 kind: Namespace
@@ -20,6 +26,9 @@ metadata:
   # Istio Injection not necessary unless AuthorizationPolicy mTLS between openbao and in-mesh service
   labels:
     istio-injection: disabled
+    environment: dev
+    cost-center: "3456"
+    team: platform
 ---
 apiVersion: v1
 kind: Namespace
@@ -28,6 +37,9 @@ metadata:
   # API server calls the operator's webhooks directly, so a sidecar there breaks them
   labels:
     istio-injection: disabled
+    environment: dev
+    cost-center: "2345"
+    team: database
 ---
 apiVersion: v1
 kind: Namespace
@@ -40,3 +52,14 @@ metadata:
   name: gatekeeper-system
   labels:
     istio-injection: disabled
+---
+# Namespace for developer access
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: dev
+  labels:
+    name: dev
+    environment: dev
+    cost-center: "1234"
+    team: platform

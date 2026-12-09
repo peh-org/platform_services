@@ -1,16 +1,4 @@
 ---
-# Namespace for developer access
-apiVersion: v1
-kind: Namespace
-metadata:
-  name: dev
-  labels:
-    name: dev
-    environment: dev
-    cost-center: "1234"
-    team: platformteam
-
----
 # Role: developer-role
 # Allows developers to manage standard resources in their namespace
 apiVersion: rbac.authorization.k8s.io/v1

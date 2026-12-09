@@ -18,7 +18,6 @@ spec:
      - "platform-services"
      - "cert-manager"
      - "monitoring"
-     - "external-secrets"
   parameters:
     labels:
     - key: "team"
