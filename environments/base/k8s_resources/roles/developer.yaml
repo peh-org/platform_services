@@ -6,7 +6,9 @@ metadata:
   name: dev
   labels:
     name: dev
-    environment: development
+    environment: dev
+    cost-center: "1234"
+    team: platformteam
 
 ---
 # Role: developer-role
