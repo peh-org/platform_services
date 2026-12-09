@@ -9,7 +9,6 @@ resources:
 
 # Apply the per-environment version pins and overrides
 patches:
-  - path: postgres.yaml
   - path: keycloak.yaml
 
 # Label all resources deployed into this environment
