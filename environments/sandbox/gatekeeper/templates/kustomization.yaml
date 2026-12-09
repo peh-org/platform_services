@@ -3,7 +3,7 @@ kind: Kustomization
 
 # Include base resources first, then layer in environment-specific patches
 resources:
-  - resource-limits.yaml
+  - resource-limits-template.yaml
 
 # Label all resources deployed into this environment
 labels:
