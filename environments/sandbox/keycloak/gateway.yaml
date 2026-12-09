@@ -5,7 +5,7 @@ metadata:
   namespace: istio-system
 spec:
   selector:
-    istio: ingressgateway          # must match the label above
+    istio: ingressgateway
   servers:
     - port:
         number: 443
