@@ -1,31 +1,24 @@
----
-# ── 1. istio-base: CRDs and cluster-wide RBAC ────────────────────────────────
-# Installs the Istio CRDs (VirtualService, DestinationRule, Gateway, etc.)
-# and the cluster-level RBAC resources that Istiod depends on.
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
   name: istio-base
-  namespace: flux-system          # flux executes from this namespace
+  namespace: flux-system
 spec:
   interval: 5m
   chart:
     spec:
       chart: base
       sourceRef:
-        kind: HelmRepository      # This references the Helm repository configured in helm-repos.yaml
+        kind: HelmRepository
         name: istio
         namespace: flux-system
-  targetNamespace: istio-system   # This is the namespace we want istio to run in
+  targetNamespace: istio-system
   install:
-    # createNamespace: true
     timeout: 10m0s
     remediation:
       retries: 3
       remediateLastFailure: true
-
 ---
-# ── 2. istiod: Control Plane ─────────────────────────────────────────────────
 # Runs the Pilot (service discovery + traffic management),
 # Citadel (certificate management + mTLS), and Gallery (config validation)
 # as a single consolidated istiod pod.
@@ -70,12 +63,9 @@ spec:
           cpu: 500m
           memory: 1Gi
       env:
-        # Enable Kubernetes Gateway API support (used in later chapters)
+        # Enable Kubernetes Gateway API support
         PILOT_ENABLE_ALPHA_GATEWAY_API: "true"
-  # version: <set per environment in istio.yaml overlay>
-
 ---
-# ── 3. istio-ingress: Ingress Gateway ────────────────────────────────────────
 # Deploys the Envoy-based load balancer that receives all inbound traffic.
 # VirtualService resources route from this Gateway to backend services.
 apiVersion: helm.toolkit.fluxcd.io/v2
@@ -127,4 +117,3 @@ spec:
       limits:
         cpu: 500m
         memory: 512Mi
-  # version: <set per environment in istio.yaml overlay>
