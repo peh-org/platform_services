@@ -9,8 +9,10 @@ spec:
   targetNamespace: monitoring
   install:
     crds: Create
+    timeout: 15m
   upgrade:
     crds: CreateReplace
+    timeout: 15m
   chart:
     spec:
       chart: kube-prometheus-stack
