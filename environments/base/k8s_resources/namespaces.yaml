@@ -63,3 +63,10 @@ metadata:
     environment: dev
     cost-center: "1234"
     team: platform
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: monitoring
+  labels:
+    istio-injection: disabled

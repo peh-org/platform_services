@@ -1,0 +1,18 @@
+# prometheus-rule-violations.yaml
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: opa-violations
+  namespace: gatekeeper-system
+spec:
+  groups:
+  - name: opa.rules
+    interval: 30s
+    rules:
+    - alert: HighPolicyViolationRate
+      expr: rate(gatekeeper_violation_total[5m]) > 0.1
+      annotations:
+        summary: "High rate of policy violations ({{ $value }} per
+                  second)"
+        description: "Teams are frequently attempting forbidden
+                      operations"
