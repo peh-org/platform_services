@@ -8,7 +8,7 @@ resources:
 
 # Apply the per-environment version pins and overrides
 patches:
-  - path: monitoring.yaml
+  - path: prometheus.yaml
 
 # Label all resources deployed into this environment
 labels:
