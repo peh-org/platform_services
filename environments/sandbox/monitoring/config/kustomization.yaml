@@ -4,6 +4,8 @@ kind: Kustomization
 # Include base resources first, then layer in environment-specific patches
 resources:
   - opa-violations.yaml
+  - cert-manager-pod-monitor.yaml
+  - cert-manager-prometheus-rule.yaml
 
 # Label all resources deployed into this environment
 labels:
