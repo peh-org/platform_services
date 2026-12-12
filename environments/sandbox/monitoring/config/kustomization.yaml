@@ -6,6 +6,10 @@ resources:
   - opa-violations.yaml
   - cert-manager/cert-manager-pod-monitor.yaml
   - cert-manager/cert-manager-prometheus-rule.yaml
+  - eso/eso-pod-monitor.yaml
+  - eso/eso-prometheus-rule.yaml
+  - gatekeeper/gatekeeper-pod-monitor.yaml
+  - gatekeeper/gatekeeper-prometheus-rule.yaml
 
 # Label all resources deployed into this environment
 labels:
