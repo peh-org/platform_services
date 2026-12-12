@@ -1,0 +1,43 @@
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: external-secrets
+  namespace: monitoring
+spec:
+  groups:
+    - name: external-secrets
+      rules:
+        - alert: ExternalSecretNotReady
+          expr: externalsecret_status_condition{condition="Ready", status="False"} == 1
+          for: 10m
+          labels:
+            severity: warning
+          annotations:
+            summary: "ExternalSecret {{ $labels.namespace }}/{{ $labels.name }} is not Ready"
+            description: "The Secret isn't syncing. Check the OpenBao connection, the remote path, and the property name."
+
+        - alert: ClusterSecretStoreNotReady
+          expr: clustersecretstore_status_condition{condition="Ready", status="False"} == 1
+          for: 10m
+          labels:
+            severity: critical
+          annotations:
+            summary: "ClusterSecretStore {{ $labels.name }} is not Ready"
+            description: "No ExternalSecret using this store can sync. Usual causes are a sealed OpenBao or a broken auth role."
+
+        - alert: ExternalSecretSyncErrors
+          expr: increase(externalsecret_sync_calls_error[15m]) > 0
+          for: 15m
+          labels:
+            severity: warning
+          annotations:
+            summary: "ExternalSecret {{ $labels.namespace }}/{{ $labels.name }} had sync errors in the last 15 minutes"
+
+        - alert: ExternalSecretsDown
+          expr: absent(externalsecret_sync_calls_total)
+          for: 10m
+          labels:
+            severity: critical
+          annotations:
+            summary: "External Secrets Operator metrics have disappeared"

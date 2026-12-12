@@ -1,0 +1,52 @@
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: gatekeeper
+  namespace: monitoring
+spec:
+  groups:
+    - name: gatekeeper
+      rules:
+        - alert: GatekeeperDown
+          expr: kube_deployment_status_replicas_available{namespace="gatekeeper-system"} == 0
+          for: 5m
+          labels:
+            severity: critical
+          annotations:
+            summary: "Gatekeeper deployment {{ $labels.deployment }} has no available replicas"
+            description: "With the webhook's failurePolicy set to Ignore, policies silently stop being enforced."
+
+        - alert: GatekeeperAuditStale
+          expr: time() - gatekeeper_audit_last_run_time > 600
+          for: 10m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Gatekeeper audit hasn't completed in over 10 minutes"
+
+        - alert: GatekeeperConstraintTemplateErrors
+          expr: sum(gatekeeper_constraint_template_ingestion_count{status="error"}) > 0
+          for: 10m
+          labels:
+            severity: warning
+          annotations:
+            summary: "A ConstraintTemplate failed to ingest, so its constraints aren't active"
+
+        - alert: GatekeeperDenyViolations
+          expr: sum(gatekeeper_violations{enforcement_action="deny"}) > 0
+          for: 30m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Existing resources violate deny constraints"
+            description: "Audit found objects that would be blocked today. Check the Violations section of each constraint."
+
+        - alert: GatekeeperWarnViolations
+          expr: sum(gatekeeper_violations{enforcement_action=~"warn|dryrun"}) > 0
+          for: 1h
+          labels:
+            severity: info
+          annotations:
+            summary: "Warn or dryrun constraints have open violations"
+            description: "Fix these before moving the constraint to deny, or you'll block your own Flux-created resources."
