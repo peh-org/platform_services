@@ -5,6 +5,8 @@ kind: Kustomization
 # Include base resources first, then layer in environment-specific patches
 resources:
   - ../../../base/k8s_resources/external_secrets/litellm.yaml
+  - ../../../base/helm/repos/litellm-repo.yaml
+  - ../../../base/helm/releases/litellm-helm.yaml
 
 patches:
   - path: litellm.yaml
