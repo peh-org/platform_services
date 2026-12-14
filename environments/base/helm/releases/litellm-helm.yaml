@@ -16,11 +16,6 @@ spec:
         kind: HelmRepository
         name: litellm
         namespace: flux-system
-      # releaseName: litellm-helm
-      # chartRef:
-      #   kind: OCIRepository
-      #   name: litellm
-      #   namespace: flux-system
   values:
     masterkeySecretName: litellm-secrets
     masterkeySecretKey: masterkey
