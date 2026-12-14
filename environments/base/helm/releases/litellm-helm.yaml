@@ -1,0 +1,41 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: litellm
+  namespace: flux-system
+spec:
+  interval: 10m
+  releaseName: litellm
+  targetNamespace: ai-platform
+  dependsOn:
+    - name: ollama
+  chart:
+    spec:
+      # chart: litellm-helm                     # update to OCI format
+      # sourceRef:
+      #   kind: HelmRepository
+      #   name: litellm
+      #   namespace: flux-system
+      releaseName: litellm-helm
+      chartRef:
+        kind: OCIRepository
+        name: litellm
+        namespace: flux-system
+  values:
+    masterkeySecretName: litellm-secrets
+    masterkeySecretKey: masterkey
+    environmentSecrets:
+      - litellm-secrets
+    db:
+      deployStandalone: false
+      useExisting: false        # DATABASE_URL comes from the Secret
+    proxy_config:
+      model_list:
+        - model_name: local-llama
+          litellm_params:
+            model: ollama/llama3.2:3b
+            api_base: http://ollama.ai-platform.svc:11434
+      litellm_settings:
+        request_timeout: 600    # CPU inference is slow
+      general_settings:
+        master_key: os.environ/PROXY_MASTER_KEY

@@ -1,0 +1,9 @@
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: OCIRepository
+metadata:
+  name: litellm
+  namespace: flux-system
+spec:
+  interval: 30m
+  url: oci://ghcr.io/berriai/litellm-helm
+  timeout: 1m

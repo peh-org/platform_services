@@ -1,0 +1,12 @@
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: node-disk
+  annotations:
+    storageclass.kubernetes.io/is-default-class: "true"
+provisioner: rancher.io/local-path
+reclaimPolicy: Delete                  # models and metrics are re-creatable
+volumeBindingMode: WaitForFirstConsumer
+parameters:
+  nodePath: /var/local-path-provisioner
+  pathPattern: "{{ .PVC.Namespace }}/{{ .PVC.Name }}"

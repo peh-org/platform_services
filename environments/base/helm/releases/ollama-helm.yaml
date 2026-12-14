@@ -1,0 +1,35 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: ollama
+  namespace: flux-system
+spec:
+  interval: 10m
+  releaseName: ollama
+  targetNamespace: ai-platform
+  install:
+    timeout: 20m
+  upgrade:
+    timeout: 20m
+  chart:
+    spec:
+      chart: ollama
+      sourceRef:
+        kind: HelmRepository
+        name: otwld
+        namespace: flux-system
+  values:
+    ollama:
+      models:
+        pull:
+          - llama3.2:3b          # llama3.2:1b if memory is tight
+    persistentVolume:
+      enabled: true
+      size: 10Gi
+      storageClass: node-disk
+    resources:
+      requests:
+        cpu: "1"
+        memory: 3Gi
+      limits:
+        memory: 6Gi

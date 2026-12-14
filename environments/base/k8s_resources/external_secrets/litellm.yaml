@@ -1,0 +1,53 @@
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: litellm-db-credentials
+  namespace: ai-platform
+spec:
+  refreshInterval: 1h
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: openbao-secret-store
+  target:
+    name: litellm-db-credentials
+    template:
+      type: kubernetes.io/basic-auth
+      data:
+        username: litellm
+        password: "{{ .password }}"
+  data:
+    - secretKey: password
+      remoteRef:
+        key: ai/litellm
+        property: db-password
+---
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: litellm-secrets
+  namespace: ai-platform
+spec:
+  refreshInterval: 1h
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: openbao-secret-store
+  target:
+    name: litellm-secrets
+    template:
+      data:
+        masterkey: "{{ .master }}"
+        LITELLM_SALT_KEY: "{{ .salt }}"
+        DATABASE_URL: "postgresql://litellm:{{ .dbpw }}@litellm-db-rw.ai-platform.svc:5432/litellm"
+  data:
+    - secretKey: master
+      remoteRef:
+        key: ai/litellm
+        property: master-key
+    - secretKey: salt
+      remoteRef:
+        key: ai/litellm
+        property: salt-key
+    - secretKey: dbpw
+      remoteRef:
+        key: ai/litellm
+        property: db-password

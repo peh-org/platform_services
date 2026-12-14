@@ -5,7 +5,7 @@ metadata:
   labels:
     istio-injection: enabled
     environment: dev
-    cost-center: "3456"
+    cost-center: "1000"
     team: platform
 ---
 apiVersion: v1
@@ -16,7 +16,7 @@ metadata:
   labels:
     istio-injection: disabled
     environment: dev
-    cost-center: "3456"
+    cost-center: "1000"
     team: platform
 ---
 apiVersion: v1
@@ -27,7 +27,7 @@ metadata:
   labels:
     istio-injection: disabled
     environment: dev
-    cost-center: "3456"
+    cost-center: "1000"
     team: platform
 ---
 apiVersion: v1
@@ -38,13 +38,17 @@ metadata:
   labels:
     istio-injection: disabled
     environment: dev
-    cost-center: "2345"
+    cost-center: "2000"
     team: database
 ---
 apiVersion: v1
 kind: Namespace
 metadata:
   name: istio-system
+  labels:
+    environment: dev
+    cost-center: "1000"
+    team: platform
 ---
 apiVersion: v1
 kind: Namespace
@@ -52,6 +56,9 @@ metadata:
   name: gatekeeper-system
   labels:
     istio-injection: disabled
+    environment: dev
+    cost-center: "1000"
+    team: platform
 ---
 # Namespace for developer access
 apiVersion: v1
@@ -61,7 +68,7 @@ metadata:
   labels:
     name: dev
     environment: dev
-    cost-center: "1234"
+    cost-center: "1000"
     team: platform
 ---
 apiVersion: v1
@@ -70,3 +77,26 @@ metadata:
   name: monitoring
   labels:
     istio-injection: disabled
+    environment: dev
+    cost-center: "1000"
+    team: platform
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ai-platform
+  labels:
+    istio-injection: disabled
+    team: platform
+    environment: dev
+    cost-center: "1000"
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: k8sgpt-operator-system
+  labels:
+    istio-injection: disabled
+    team: platform
+    environment: dev
+    cost-center: "1000"

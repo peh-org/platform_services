@@ -4,6 +4,7 @@ kind: Kustomization
 resources:
   - ../../base/k8s_resources/namespaces.yaml
   - ../../base/k8s_resources/thumbdrive-storageclass.yaml
+  - ../../base/k8s_resources/local-path-storageclass.yaml   # Local node storage. Used by Ollama and Prometheus
   - ../../base/k8s_resources/roles/developer.yaml
   - ../../base/k8s_resources/roles/platform-admin.yaml
 
