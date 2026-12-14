@@ -4,7 +4,6 @@ kind: Kustomization
 
 # Include base resources first, then layer in environment-specific patches
 resources:
-  - litellm.yaml
   - ../../../base/k8s_resources/external_secrets/litellm.yaml
 
 patches:
