@@ -1,13 +1,13 @@
-apiVersion: source.toolkit.fluxcd.io/v1
-kind: OCIRepository
-metadata:
-  name: litellm
-  namespace: flux-system
-spec:
-  # ref:
-  #   tag: 'v1.110.4'
-  ref:
-    semver: ">=0.0.0"
-  layerSelector:
-    mediaType: application/vnd.cncf.helm.chart.content.v1.tar+gzip
-    operation: copy
+# apiVersion: source.toolkit.fluxcd.io/v1
+# kind: OCIRepository
+# metadata:
+#   name: litellm
+#   namespace: flux-system
+# spec:
+#   # ref:
+#   #   tag: 'v1.110.4'
+#   ref:
+#     semver: ">=0.0.0"
+#   layerSelector:
+#     mediaType: application/vnd.cncf.helm.chart.content.v1.tar+gzip
+#     operation: copy
