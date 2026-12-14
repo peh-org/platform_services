@@ -13,14 +13,14 @@ spec:
     timeout: 60m
   postRenderers:
     - kustomize:
-      patches:
-        - target:
-            kind: Deployment
-            name: ollama
-          patch: |
-            - op: add
-              path: /spec/progressDeadlineSeconds
-              value: 3600
+        patches:
+          - target:
+              kind: Deployment
+              name: ollama
+            patch: |
+              - op: add
+                path: /spec/progressDeadlineSeconds
+                value: 3600
   chart:
     spec:
       chart: ollama
