@@ -4,8 +4,10 @@ metadata:
   name: litellm
   namespace: flux-system
 spec:
+  # ref:
+  #   tag: 'v1.110.4'
   ref:
-    tag: 'v1.110.4'
+    semver: ">=0.0.0"
   layerSelector:
     mediaType: application/vnd.cncf.helm.chart.content.v1.tar+gzip
     operation: copy
