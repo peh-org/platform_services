@@ -9,14 +9,13 @@ spec:
   targetNamespace: ai-platform
   dependsOn:
     - name: ollama
-  # chart:
-  #   spec:
-  #     chart: litellm-helm                     # update to OCI format
   chartRef:
     kind: OCIRepository
     name: litellm
     namespace: flux-system
   values:
+    extraEnvVars:
+      DISABLE_SCHEMA_UPDATE: "false"
     masterkeySecretName: litellm-secrets
     masterkeySecretKey: masterkey
     environmentSecrets:
