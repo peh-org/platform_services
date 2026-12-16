@@ -5,7 +5,7 @@ metadata:
   namespace: flux-system
 spec:
   interval: 30m
-  url: oci://ghcr.io/berriai/litellm-helm
+  url: oci://ghcr.io/berriai/litellm-database
   timeout: 1m
   # ref:
   #   semver: ">=0.0.0"          # temporary: resolves to the highest tag
