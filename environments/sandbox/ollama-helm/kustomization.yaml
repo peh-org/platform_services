@@ -5,7 +5,7 @@ kind: Kustomization
 resources:
   - ../../base/helm/repos/ollama-repo.yaml
   - ../../base/helm/releases/ollama-helm.yaml
-  - ../redis/redis.yaml
+  - redis.yaml
 
 # Apply the per-environment version pins and overrides
 patches:
