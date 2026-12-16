@@ -5,7 +5,7 @@ metadata:
   namespace: flux-system
 spec:
   ref:
-    tag: 'main-v1.26.13'
+    tag: '1.113.5'
   # ref:
   #   semver: ">=0.0.0"
   layerSelector:

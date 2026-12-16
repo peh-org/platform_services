@@ -9,27 +9,46 @@ spec:
   targetNamespace: ai-platform
   dependsOn:
     - name: ollama
+  install:
+    timeout: 30m
+  upgrade:
+    timeout: 30m
   chartRef:
     kind: OCIRepository
     name: litellm
     namespace: flux-system
   values:
-    extraEnvVars:
-      DISABLE_SCHEMA_UPDATE: "false"
-    masterkeySecretName: litellm-secrets
-    masterkeySecretKey: masterkey
-    environmentSecrets:
-      - litellm-secrets
-    db:
-      deployStandalone: false
-      useExisting: false        # DATABASE_URL comes from the Secret
-    proxy_config:
-      model_list:
-        - model_name: local-llama
-          litellm_params:
-            model: ollama/llama3.2:3b
-            api_base: http://ollama.ai-platform.svc:11434
-      litellm_settings:
-        request_timeout: 600    # CPU inference is slow
-      general_settings:
-        master_key: os.environ/PROXY_MASTER_KEY
+    monolith:
+      enabled: true
+    masterKey:
+      secretName: litellm-secrets
+      secretKey: masterkey
+    database:
+      writer:
+        host: litellm-db-rw.ai-platform.svc
+        dbname: litellm
+        passwordSecret:
+          name: litellm-db-credentials      # your CloudNativePG Secret: username + password keys
+    gateway:
+      envSecrets: [litellm-secrets]         # provides LITELLM_SALT_KEY
+      extraEnv:
+        - name: STORE_MODEL_IN_DB           # optional: lets you add models in the UI
+          value: "True"
+      replicaCount: 1
+      hpa:
+        enabled: false                      # autoscaling needs metrics-server
+      resources:
+        requests:
+          cpu: 250m
+          memory: 1Gi
+        limits:
+          memory: 2Gi
+      config:
+        proxy_config:
+          model_list:
+            - model_name: local-llama
+              litellm_params:
+                model: ollama/llama3.2:3b
+                api_base: http://ollama.ai-platform.svc:11434
+          litellm_settings:
+            request_timeout: 600
