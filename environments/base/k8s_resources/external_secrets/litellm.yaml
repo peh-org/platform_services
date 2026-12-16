@@ -51,3 +51,21 @@ spec:
       remoteRef:
         key: ai/litellm
         property: db-password
+---
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: litellm-redis
+  namespace: ai-platform
+spec:
+  refreshInterval: 1h
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: openbao-secret-store
+  target:
+    name: litellm-redis
+  data:
+    - secretKey: password
+      remoteRef:
+        key: ai/litellm
+        property: redis-password
